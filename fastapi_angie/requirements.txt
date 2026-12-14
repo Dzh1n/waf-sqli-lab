@@ -1,0 +1,8 @@
+fastapi==0.115.6
+starlette==0.41.3
+uvicorn==0.32.1
+redis==5.0.4
+nest_asyncio==1.6.0
+python-multipart==0.0.20
+asyncpg==0.30.0
+python-gnupg==0.5.3

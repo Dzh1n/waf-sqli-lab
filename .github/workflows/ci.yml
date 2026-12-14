@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Проверка docker-compose.yml
+        run: docker compose config -q
+
+      - name: Синтаксис скриптов
+        run: bash -n all_restart.sh waf-mode.sh tests/run_checks.sh scripts/gen_cert.sh
+
+      - name: Синтаксис Python
+        run: python3 -m py_compile tests/audit_summary.py fastapi_angie/src/main_fastapi_angie.py fastapi_angie/src/bd_script.py fastapi_angie/src/config.py

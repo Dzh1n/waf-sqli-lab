@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-angie}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-angie}
+      POSTGRES_DB: ${POSTGRES_DB:-angie}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-angie} -d ${POSTGRES_DB:-angie}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  fastapi_angie:
+    build: ./fastapi_angie
+    environment:
+      DB_HOST: postgres
+      DB_USER: ${POSTGRES_USER:-angie}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-angie}
+      DB_NAME: ${POSTGRES_DB:-angie}
+      REDIS_HOST: redis
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  angie:
+    build: ./angie
+    ports:
+      - "${WAF_PORT:-8443}:8443"
+    depends_on:
+      - fastapi_angie
+    restart: unless-stopped
+
+volumes:
+  pgdata:

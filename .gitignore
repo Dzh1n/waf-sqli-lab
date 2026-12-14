@@ -1,0 +1,11 @@
+# Сертификат генерируется скриптом scripts/gen_cert.sh
+angie/ssl/*.crt
+angie/ssl/*.key
+
+# Локальное окружение и журналы
+.env
+*.log
+logs/
+
+__pycache__/
+*.pyc

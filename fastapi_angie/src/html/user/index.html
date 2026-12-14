@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Панель пользователя</title>
+    <style>
+        body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f6fb; color: #1f2430; }
+        header { padding: 18px 28px; background: #2da44e; color: #fff; }
+        main { max-width: 720px; margin: 40px auto; padding: 28px; background: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+        code { background: #eef1f6; padding: 2px 6px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<header>Учебное приложение за WAF</header>
+<main>
+    <h1>Панель пользователя</h1>
+    <p>Вы вошли с ролью <code>user</code>. Сессия хранится в Redis, cookie <code>SESSID</code>
+        вычисляется как SHA-256 от почты и пароля пользователя.</p>
+    <p>Это учебная страница: приложение намеренно содержит уязвимости, чтобы на нём можно было
+        проверять работу WAF.</p>
+</main>
+</body>
+</html>
